@@ -337,12 +337,12 @@ button:disabled{opacity:.35;cursor:default;transform:none}
 @media(pointer:coarse) and (orientation:landscape) and (max-height:500px){
   #app{padding:3px 6px}
   #app button{min-height:32px}
-  #app .top{margin-bottom:2px}
-  #app .top button{padding:4px 9px;font-size:12px}
+  #app>.top{margin-bottom:2px}
+  #app>.top button{padding:4px 9px;font-size:12px}
   #app .icbtn{width:32px;min-width:32px;height:32px;padding:0;font-size:14px}
   #app:has(.info){position:relative}
-  #app:has(.info) .top{position:absolute;left:6px;right:6px;top:3px;margin:0;z-index:3;pointer-events:none}
-  #app:has(.info) .top *{pointer-events:auto}
+  #app:has(.info)>.top{position:absolute;left:6px;right:6px;top:3px;margin:0;z-index:3;pointer-events:none}
+  #app:has(.info)>.top *{pointer-events:auto}
   #app .info{margin:0 156px 4px 74px;padding:0 4px 0 8px;font-size:11px;line-height:1.15;min-height:32px;height:32px;flex-wrap:nowrap;overflow:hidden}
   #app .info .lastbtn{min-height:26px;height:26px;padding:0 8px;font-size:11px;white-space:nowrap}
   /* ręka stoi obok Grobowca, żeby wszystko mieściło się na wysokość */
@@ -368,6 +368,20 @@ button:disabled{opacity:.35;cursor:default;transform:none}
   #app .board .ophand{position:absolute;left:4px;top:46px;gap:3px;z-index:2;flex-direction:column}
   #app .board .ophand span{display:none}
   #app .board .ophand .card,#app .board .ophand .hslot{width:calc(var(--bw) * .4);min-height:0;font-size:0;padding:0}
+  /* liczenie punktów: mała tabliczka i drobne plakietki */
+  #app .board .center>.stele{width:min(250px,34vw);padding:10px 8px 8px;gap:4px;border-radius:40px 40px 10px 10px}
+  #app .board .stele::before{display:none}
+  #app .board .stele h2{font-size:14px}
+  #app .board .stele small{font-size:9px}
+  #app .board .stele .score-tbl{font-size:11px}
+  #app .board .stele .score-tbl th,#app .board .stele .score-tbl td{padding:1px 2px;font-size:11px}
+  #app .board .stele .score-tbl td:first-child{text-align:left}
+  #app .board .stele .score-tbl i{display:inline-block;width:18px;height:18px;margin:0 4px 0 0;border-width:1px}
+  #app .board .stele .score-tbl tr.sum td{padding-top:4px}
+  #app .board .stele .cart{font-size:13px;padding:0 8px;border-width:1.5px;border-bottom-width:3px}
+  #app .board .stele button{min-height:30px;padding:4px 8px;font-size:11px}
+  #app .board .card .half.lit{box-shadow:inset 0 0 0 2px var(--g)}
+  #app .board .card .half .pt{right:1px;bottom:1px;padding:0 2px;font-size:9px;border-radius:3px}
 }
 </style>
 </head><body><div class="menubg" aria-hidden="true"><b class="g1"></b><b class="g2"></b><b class="g3"></b><b class="g4"></b><i style="left:7%;animation-delay:-2s"></i><i style="left:18%;animation-delay:-11s"></i><i style="left:31%;animation-delay:-6s"></i><i style="left:46%;animation-delay:-15s"></i><i style="left:59%;animation-delay:-4s"></i><i style="left:71%;animation-delay:-13s"></i><i style="left:83%;animation-delay:-8s"></i><i style="left:93%;animation-delay:-16s"></i></div><div id="app"></div><div id="zoomLens"></div>
@@ -1150,6 +1164,7 @@ render = function(){
     });
     return;
   }
+  if(S.phase === 'over' && matchMedia('(pointer:coarse) and (orientation:landscape) and (max-height:500px)').matches) return;
   document.querySelectorAll('#app [data-cid]').forEach(el => {
     const old = before.get(el.dataset.cid);
     if(!old) return;
